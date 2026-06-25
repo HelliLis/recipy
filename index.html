@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>кулінарний супер пупер квест</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="stars-container"></div>
+<section id="start-screen" class="screen active">
+
+    <h1>Ти зайшов в миле кафе</h1>
+
+    <p>Офіціант: Для тебе готується вечеря... Але поки ми не знаємо яка! Пройди випробування!</p>
+
+    <button id="start-btn">Почати</button>
+    <button id="refuse-btn">Відмовитись</button>
+
+</section>
+
+<section id="error-screen" class="screen">
+    <h1>Ти засмутив Лізу... Спробуй ще раз!</h1>
+</section>
+
+<!-- ✅ РОЗДІЛ 1 -->
+<section id="section1" class="screen">
+
+    <h2>Що хочеш після важкого офісного дня?</h2>
+
+    <button onclick="answer('bed')">Поніжитись в ліжечку</button>
+    <button onclick="answer('shower')">Прийняти гарячу ванну</button>
+    <button onclick="answer('phone')">Позаліпати в телефоні</button>
+    <button onclick="answer('pc')">Пограти в комп</button>
+
+</section>
+
+<!-- ✅ РОЗДІЛ 2 -->
+<section id="section2" class="screen">
+
+    <div id="secret-tongue" onclick="secretTongue()">👅</div>
+
+    <h2>Обери персонажа хах</h2>
+
+    <button onclick="pickCharacter('pomni')">Помні</button>
+    <button onclick="pickCharacter('jax')">Джакс</button>
+    <button onclick="pickCharacter('ragatha')">Раґата</button>
+    <button onclick="pickCharacter('kinger')">Кінгер</button>
+
+</section> <section id="section3" class="screen">
+
+    <div id="easter-star" onclick="easterEgg()">⭐</div>
+
+    <h2>У холодильнику є продукти. Чим би посмакував першочергово???</h2>
+
+    <button onclick="fridge('cheese')">Сир</button>
+    <button onclick="fridge('potato')">Картопля</button>
+    <button onclick="fridge('salmon')">Лосось</button>
+    <button onclick="fridge('sausage')">Ковбаска</button>
+    <div id="character-preview" class="preview">
+    <img id="preview-img" src="" alt="">
+</div>
+
+</section>
+
+<section id="section4" class="screen">
+
+    <h2>Знайди інгредієнти на кухні</h2>
+    <p>Томат, сирок, рибка і курка</p>
+    
+
+    <div class="hidden-scene">
+
+        <img src="kitchen-bg.png" class="bg">
+
+        <div id="secret-tomato" onclick="tomatoEgg()">🍅</div>
+
+        <img src="tomato.png"
+             class="hidden-item tomato"
+             onclick="findItem('tomato')">
+
+        <img src="cheese.png"
+             class="hidden-item cheese"
+             onclick="findItem('cheese')">
+
+        <img src="fish.png"
+             class="hidden-item fish"
+             onclick="findItem('fish')">
+
+        <img src="chicken.png"
+             class="hidden-item chicken"
+             onclick="findItem('chicken')">
+
+    </div>
+
+    <p id="foundText">Знайдено: 0 / 4</p>
+
+</section>
+<section id="section5" class="screen">
+
+    <h2>До тебе прийшла Ліза 💕</h2>
+
+    <p>Що ви будете робити?</p>
+
+    <button onclick="finalChoice('cook')">Приготуємо щось разом</button>
+    <button onclick="finalChoice('delivery')">Замовимо доставку</button>
+    <button onclick="finalChoice('restaurant')">Підемо в заклад</button>
+    <button onclick="finalChoice('weird')">Обміняємось слюною</button>
+
+</section>
+<section id="final-screen" class="screen">
+
+    <h2 id="result-title"></h2>
+
+    <p id="result-text"></p>
+
+    <a id="recipe-link" target="_blank" style="display:none;">
+        <button>Показати повний рецепт 📖</button>
+    </a>
+
+    <div id="tie-breaker" style="display:none;">
+        <h3>Що обереш на десерт? 🍰</h3>
+
+        <button onclick="tiePick('a')">Ніжки</button>
+        <button onclick="tiePick('b')">Вушка</button>
+    </div>
+
+    <div id="gnocchi-modal" style="display:none;">
+        <h3>Тобі випали ньокі 🍝</h3>
+
+        <p>
+            Хочеш спробувати себе у ролі Гордона Рамзі
+            чи ти ліниве пацєтко?
+        </p>
+
+<button onclick="gnocchiFinal('hard')">
+Я сильний кухар
+</button>
+
+<button onclick="gnocchiFinal('soft')">
+Я ліниве пацєтко
+</button>
+    </div>
+    <button id="restart-btn">Пройти ще раз 🔁</button>
+
+</section>
+
+<script src="script.js"></script>
+<audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<button id="music-btn">🔇 Music</button>
+<div id="warning-toast"></div>
+<div id="achievement"></div>
+</body>
+
+</html>
